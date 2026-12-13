@@ -26,6 +26,14 @@ Migration: what an existing project must do (or "none").
 
 ## Unreleased
 
+### 2026-12-13: The Astro image and publisher Jenkinsfiles deploy with the job's own Komodo key
+
+Affects: `astro-ssr`, `astro-cms-frontend` / layers `astro/ssr`, `astro/cms-client` (`Jenkinsfile`)
+
+jenkins-libraries no longer deploys with the global admin Komodo key: `astroPipeline` needs `komodoCredentialsId`, the id of a Username with password credential in the job's own folder (API key and secret of a non-admin Komodo service user `jenkins-<repository>` that may only Execute the job's stack), named `komodo-deploy-<repository>`. The Jenkinsfiles carry the key next to `stack`; a deploy build without it fails before its first node.
+
+Migration: create the Komodo service user, its key and the folder credential, then add `komodoCredentialsId: 'komodo-deploy-<repository>'` next to `stack` in the Jenkinsfile.
+
 ### 2026-12-11: `pnpm verify` accepts the styling-neutral base of the Astro variants, and the CI checks it
 
 Affects: `astro-static`, `astro-cms-frontend` / layers `astro/static` (`scripts/verify-dist.mjs`), `astro/cms-client` (`scripts/verify-extra.mjs`); the `Jenkinsfile` of this repository

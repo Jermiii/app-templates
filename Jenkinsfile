@@ -173,7 +173,8 @@ def publishVariants() {
                 }
             }
         } finally {
-            sh 'sudo /usr/local/sbin/jenkins-fix-workspace "$WORKSPACE" || true'
+            // jenkins-libraries' reclaimWorkspace: in a container on a rootless Docker node, else the sudo helper where it is installed.
+            reclaimWorkspace()
             cleanWs()
         }
     }
